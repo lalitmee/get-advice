@@ -1,68 +1,34 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Get Advice — Wisdom Studio & Journal
 
-## Available Scripts
+An editorial wisdom studio, daily advice ritual, and personal reflection journal powered by the [AdviceSlip API](https://api.adviceslip.com/), built with React 19, TypeScript, Vite 8, and Tailwind CSS v4.
 
-In the project directory, you can run:
+## Features
 
-### `yarn start`
+- **Daily Slip & Shuffle Studio:** Deterministic daily advice (cached locally for the day) alongside instant random shuffle.
+- **Editorial Card Themes & Aspect Ratios:** Switch between 5 curated themes (*Editorial Paper*, *Midnight Ink*, *Warm Terracotta*, *Forest Sage*, *Typewriter Mono*) and `16:9`, `1:1`, or `4:5` ratios.
+- **1-Click PNG Export & Sharing:** Export any styled card as a 2x PNG via `html-to-image`, copy as text, or share via the Web Share API.
+- **Personal Vault & Reflections:** Save advice slips to `localStorage`, attach personal reflection notes and tags, and export/import your vault as JSON.
+- **Unified Search:** Debounced live search across both the AdviceSlip API and your saved vault (with `AbortController` cancellation).
+- **Keyboard Shortcuts:**
+  - `Space` or `→` — Next advice
+  - `S` — Save / unsave current slip
+  - `E` — Export card as PNG
+  - `/` — Jump to Search
+- **Offline-First PWA:** Includes `manifest.json` and a lightweight Service Worker (`public/sw.js`).
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Tech Stack
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+- **Framework:** React 19 + TypeScript
+- **Bundler:** Vite 8
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Icons & Export:** `lucide-react`, `html-to-image`
+- **Networking:** Native `fetch` with `AbortSignal` (zero HTTP client dependencies)
 
-### `yarn test`
+## Scripts
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `yarn build`
-
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+```bash
+pnpm start         # Start Vite dev server
+pnpm run typecheck # Run TypeScript type checking (tsc --noEmit)
+pnpm run build     # Typecheck and build production bundle to dist/
+pnpm run preview   # Preview production build locally
+```
